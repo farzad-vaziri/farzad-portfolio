@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data for charities | Farzad Vaziri</title>
+  <meta name="description" content="Free dashboards for charity managers and trustees, built on public data: evidence of need, local funders, bid timing, financial health, demand planning and volunteering.">
+  <link rel="canonical" href="https://farzadvaziri.com/charities/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://farzadvaziri.com/charities/">
+  <meta property="og:title" content="Data for charities | Farzad Vaziri">
+  <meta property="og:description" content="Free dashboards for charity managers and trustees, built on public data.">
+  <meta property="og:site_name" content="Farzad Vaziri">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --paper: #f6f4ef; --paper-2: #efece5; --ink: #1d2124; --muted: #5c6369; --rule: #dcd8cf;
+      --accent: #1d6b6b; --accent-soft: #d9e9e6; --focus: #1d6b6b;
+      --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --measure: 70ch;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --paper: #161a1b; --paper-2: #1c2122; --ink: #e7e5df; --muted: #a0a7aa; --rule: #2f3537; --accent: #6cc2b8; --accent-soft: #1f3533; --focus: #6cc2b8; }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.2; margin: 0; letter-spacing: -0.005em; }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    img { display: block; max-width: 100%; }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 3px; }
+    .skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: var(--paper); padding: 8px 12px; z-index: 20; }
+    .skip:focus { left: 16px; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+    @media (min-width: 720px) { .wrap { padding: 0 40px; } }
+    .measure { max-width: var(--measure); }
+
+    header.site { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule); }
+    .site-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; }
+    .name { font-family: var(--serif); font-weight: 600; font-size: 1.1rem; color: var(--ink); text-decoration: none; white-space: nowrap; }
+    .crumb { color: var(--muted); font-size: 15px; margin-left: 6px; }
+    .site nav { display: flex; gap: 18px; }
+    .site nav a { color: var(--muted); text-decoration: none; font-size: 15px; padding: 6px 0; }
+    .site nav a:hover { color: var(--ink); }
+    @media (max-width: 480px) { .crumb { display: none; } .site nav { gap: 12px; } .site nav a { font-size: 14px; } }
+
+    .hero { padding: 72px 0 48px; }
+    @media (min-width: 720px) { .hero { padding: 96px 0 64px; } }
+    .kicker { display: block; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+    .hero h1 { font-size: clamp(2rem, 5.6vw, 3rem); max-width: 22ch; }
+    .hero p { margin: 22px 0 0; font-size: 1.12rem; color: var(--muted); }
+    .facts { list-style: none; padding: 0; margin: 26px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+    .facts li { background: var(--accent-soft); color: var(--accent); font-size: 14px; font-weight: 600; padding: 4px 12px; border-radius: 999px; }
+
+    section.block { padding: 56px 0; border-top: 1px solid var(--rule); }
+    section.block > .wrap > h2 { font-size: 1.75rem; margin-bottom: 8px; }
+    .lead { color: var(--muted); margin: 6px 0 0; }
+
+    .cgrid { display: grid; grid-template-columns: 1fr; gap: 40px; margin-top: 32px; }
+    @media (min-width: 760px) { .cgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 32px; } }
+    .ccard { display: flex; flex-direction: column; min-width: 0; }
+    .cframe { display: block; aspect-ratio: 16 / 10; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; background: #fff; transition: border-color .15s, box-shadow .15s; }
+    .cframe img { width: 100%; height: 100%; object-fit: contain; }
+    @media (prefers-color-scheme: dark) { .cframe img { filter: brightness(.92); } }
+    a.cframe:hover { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+    .ccard h3 { font-size: 1.25rem; line-height: 1.3; margin: 16px 0 6px; }
+    .ccard .q { margin: 0 0 10px; font-size: 15.5px; }
+    .ccard dl { margin: 0 0 14px; font-size: 14.5px; line-height: 1.5; }
+    .ccard dt { font-size: 11.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin-top: 8px; }
+    .ccard dd { margin: 2px 0 0; color: var(--muted); }
+    .open { margin-top: auto; align-self: flex-start; display: inline-block; padding: 9px 16px; border-radius: 6px; background: var(--accent); color: var(--paper); font-weight: 600; font-size: 14.5px; text-decoration: none; }
+    .open:hover { filter: brightness(1.08); }
+    .wake { margin: 28px 0 0; font-size: 14px; color: var(--muted); }
+
+    .notes { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 14px; }
+    .notes li { border-left: 3px solid var(--accent); padding-left: 18px; }
+    .notes strong { font-weight: 600; }
+    .contact-lead { margin: 14px 0 0; font-size: 1.08rem; }
+    .btn { display: inline-block; margin-top: 18px; padding: 11px 20px; border-radius: 6px; text-decoration: none; background: var(--accent); color: var(--paper); font-weight: 600; font-size: 15px; }
+    .btn:hover { filter: brightness(1.08); }
+
+    footer.site-foot { border-top: 1px solid var(--rule); padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
+    footer.site-foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+    footer.site-foot a { color: var(--muted); }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site">
+    <div class="wrap site-inner">
+      <div><a class="name" href="/">Farzad Vaziri</a><span class="crumb">/ charities</span></div>
+      <nav aria-label="Main">
+        <a href="#tools">Tools</a>
+        <a href="#how">How they work</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <span class="kicker">Charity showcase</span>
+        <h1>Data for charities, from public sources.</h1>
+        <div class="measure">
+          <p>Six free dashboards for charity managers and trustees. They help you prove the need in your area, find the funders who give locally, plan when to bid, check your finances against similar charities, and plan for demand and volunteers. Each one uses official open data, shows where every figure comes from, and says plainly what it cannot tell you.</p>
+        </div>
+        <ul class="facts">
+          <li>Free to use</li><li>No sign-up</li><li>Every council in England</li><li>Sources shown</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block" id="tools">
+      <div class="wrap">
+        <h2>The tools</h2>
+        <p class="lead measure">Each card opens the live dashboard in a new tab.</p>
+        <div class="cgrid">
+
+          <article class="ccard">
+            <a class="cframe" href="https://evidence-of-need.streamlit.app" target="_blank" rel="noopener"><img src="img/evidence-of-need-card.webp" alt="Evidence of Need: a ready-to-paste statement of need for a ward" loading="lazy" width="1000" height="625"></a>
+            <h3>Evidence of Need</h3>
+            <p class="q">Writing a funding bid? Pick your ward to see how it compares with the council and England, and copy a short, fully sourced statement of need.</p>
+            <dl>
+              <dt>Data</dt><dd>English Indices of Deprivation 2025, Census 2021 and the monthly claimant count (Open Government Licence).</dd>
+              <dt>Good to know</dt><dd>Covers every English ward with published figures. Statements are written from fixed templates, not by AI, in short, medium or long versions, with sources to paste underneath.</dd>
+            </dl>
+            <a class="open" href="https://evidence-of-need.streamlit.app" target="_blank" rel="noopener">Open the dashboard</a>
+          </article>
+
+          <article class="ccard">
+            <a class="cframe" href="https://charity-funding-map.streamlit.app" target="_blank" rel="noopener"><img src="img/charity-funding-map-card.webp" alt="Charity Funding Map: grants per resident by council" loading="lazy" width="1200" height="621"></a>
+            <h3>Charity Funding Map</h3>
+            <p class="q">Who gives grants in your area, for what, and how much? Browse the funders active locally, see their typical grant, and spot the gaps.</p>
+            <dl>
+              <dt>Data</dt><dd>Grant files published through 360Giving (open licences), the Charity Commission register and deprivation data.</dd>
+              <dt>Good to know</dt><dd>Works for any English council. Government grants are off by default, and recipients are never named. The most recent two years are still incomplete.</dd>
+            </dl>
+            <a class="open" href="https://charity-funding-map.streamlit.app" target="_blank" rel="noopener">Open the dashboard</a>
+          </article>
+
+          <article class="ccard">
+            <a class="cframe" href="https://grant-bid-calendar.streamlit.app" target="_blank" rel="noopener"><img src="img/grant-bid-calendar-card.webp" alt="Grant Bid Calendar: the months when each funder usually awards" loading="lazy" width="1200" height="750"></a>
+            <h3>Grant Bid Calendar</h3>
+            <p class="q">Which funders back charities like yours, and when do they award? Choose your cause, size and area to get a shortlist and a 12-month bid calendar.</p>
+            <dl>
+              <dt>Data</dt><dd>Grant files published through 360Giving and the Charity Commission register.</dd>
+              <dt>Good to know</dt><dd>The shortlist was tested on 2025 awards and did better than simply listing the busiest funders nearby. Award months are a guide from past grants, not funders&rsquo; deadlines.</dd>
+            </dl>
+            <a class="open" href="https://grant-bid-calendar.streamlit.app" target="_blank" rel="noopener">Open the dashboard</a>
+          </article>
+
+          <article class="ccard">
+            <a class="cframe" href="https://charity-health-check.streamlit.app" target="_blank" rel="noopener"><img src="img/charity-health-check-card.webp" alt="Charity Health Check: how a charity's income and spending compare with similar charities" loading="lazy" width="1020" height="829"></a>
+            <h3>Charity Health Check</h3>
+            <p class="q">Are your charity&rsquo;s income, spending and reserves typical for its size and cause? Compare yourself with similar charities and print a page for your trustees.</p>
+            <dl>
+              <dt>Data</dt><dd>The Charity Commission register and the ONS consumer price index (Open Government Licence).</dd>
+              <dt>Good to know</dt><dd>Only group figures are shown, never a single charity. Numbers you enter stay in your own session. Reserves comparisons exist only for charities with income over &pound;500k.</dd>
+            </dl>
+            <a class="open" href="https://charity-health-check.streamlit.app" target="_blank" rel="noopener">Open the dashboard</a>
+          </article>
+
+          <article class="ccard">
+            <a class="cframe" href="https://homelessness-demand-planner.streamlit.app" target="_blank" rel="noopener"><img src="img/homelessness-demand-planner-card.webp" alt="Homelessness Demand Planner: past demand and next quarter's forecast with its range" loading="lazy" width="1000" height="625"></a>
+            <h3>Homelessness Demand Planner</h3>
+            <p class="q">How much demand should a local service plan for next quarter? See a tested forecast for your council and turn it into staff and volunteer hours.</p>
+            <dl>
+              <dt>Data</dt><dd>Government quarterly homelessness returns by council and the ONS claimant count (Open Government Licence).</dd>
+              <dt>Good to know</dt><dd>Forecasts for 198 councils with a complete record. Tested on past quarters, it typically missed by about 12%, and the range shown is built from those past misses.</dd>
+            </dl>
+            <a class="open" href="https://homelessness-demand-planner.streamlit.app" target="_blank" rel="noopener">Open the dashboard</a>
+          </article>
+
+          <article class="ccard">
+            <a class="cframe" href="https://local-volunteering-picture.streamlit.app" target="_blank" rel="noopener"><img src="img/local-volunteering-picture-card.webp" alt="Local Volunteering Picture: volunteering rates by council compared with similar areas" loading="lazy" width="1020" height="728"></a>
+            <h3>Local Volunteering Picture</h3>
+            <p class="q">How many people volunteer in your area, and who might you be missing? Compare your council with similar places and see how charities your size do it.</p>
+            <dl>
+              <dt>Data</dt><dd>The government&rsquo;s Community and Engagement Survey, the Charity Commission register, Census 2021 and deprivation data.</dd>
+              <dt>Good to know</dt><dd>Each council rate comes with its margin of error, and a difference is only called higher or lower when the data support it. &ldquo;Who might be missing&rdquo; is an estimate and is labelled as one.</dd>
+            </dl>
+            <a class="open" href="https://local-volunteering-picture.streamlit.app" target="_blank" rel="noopener">Open the dashboard</a>
+          </article>
+
+        </div>
+        <p class="wake">These run on a free service that sleeps when no one is using it. If you see a wake-up button, click it and allow about 30 seconds.</p>
+      </div>
+    </section>
+
+    <section class="block" id="how">
+      <div class="wrap">
+        <h2>How they work</h2>
+        <ul class="notes measure">
+          <li><strong>Public data only.</strong> Everything comes from official open sources, listed on each dashboard.</li>
+          <li><strong>Honest about limits.</strong> Ranges and margins of error are shown, estimates are labelled, and the method and its limits are explained.</li>
+          <li><strong>No personal data.</strong> No individual or recipient is named, and nothing you type is stored.</li>
+        </ul>
+        <p class="lead measure" style="margin-top:22px">Working with your own supporter data? The <a href="https://farzad-vaziri.github.io/fundraising-and-charity/">Fundraising and charity collection</a> covers donor retention, campaign tracking, income reconciliation, consent and CRM data quality.</p>
+      </div>
+    </section>
+
+    <section class="block" id="contact">
+      <div class="wrap">
+        <h2>Contact</h2>
+        <p class="contact-lead measure">If your charity would like something like this built on its own data, or a dashboard here adapted to your area or service, get in touch.</p>
+        <a class="btn" href="mailto:hello@farzadvaziri.com">hello@farzadvaziri.com</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span>&copy; <span id="year">2026</span> Farzad Vaziri</span>
+      <a href="/">farzadvaziri.com</a>
+    </div>
+  </footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
